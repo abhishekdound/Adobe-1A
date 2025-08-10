@@ -1,0 +1,92 @@
+# Adobe Challenge 1a - Spring Boot Configuration
+server:
+  port: 8080
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 500MB
+  tomcat:
+    max-threads: 200
+    accept-count: 100
+
+spring:
+  profiles:
+    active: development
+  application:
+    name: adobe-pdf-processor
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 500MB
+
+# Production profile for Docker deployment
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 500MB
+
+server:
+  tomcat:
+    max-threads: 8  # Match CPU cores
+    min-spare-threads: 4
+
+# Logging configuration for performance monitoring
+logging:
+  level:
+    com.adobe.challenge: INFO
+    org.apache.pdfbox: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator endpoints for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Application info for Adobe Challenge
+info:
+  app:
+    name: Adobe PDF Processor
+    description: Pure Java PDF processing solution for Challenge 1a
+    version: 1.0.0
+    challenge: Adobe India Hackathon 2025 - Challenge 1a
+  performance:
+    target-time: "≤10 seconds for 50-page PDF"
+    memory-limit: "≤16GB RAM"
+    cpu-cores: 8
+  capabilities:
+    - "PDF title extraction"
+    - "Heading outline generation"
+    - "Multi-page document processing"
+    - "Batch processing support"
+    - "Real-time processing statistics"
+
+# Adobe Challenge specific settings
+adobe:
+  challenge:
+    id: "1a"
+    name: "PDF Processing Solution"
+    performance:
+      max-processing-time-seconds: 10
+      max-memory-gb: 16
+      cpu-cores: 8
+  pdf:
+    processing:
+      max-concurrent-jobs: 4
+      temp-dir: "/tmp/adobe-pdf-temp"
+      output-format: "json"
